@@ -153,3 +153,6 @@ MESSAGE_TAGS = {
 # How many books per page in the list view (pagination = the fix for the
 # "load the whole table at once" algorithm-complexity problem).
 BOOKS_PER_PAGE = 6
+# Uploaded images
+MEDIA_URL = "/media/"
+MEDIA_ROOT = BASE_DIR / "media"

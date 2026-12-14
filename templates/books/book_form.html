@@ -6,7 +6,7 @@
     <div class="card shadow-sm">
       <div class="card-body">
         <h1 class="h4 mb-3">{{ title }}</h1>
-        <form method="post" novalidate>
+        <form method="post" enctype="multipart/form-data" novalidate></form>
           {% csrf_token %}
           {% for field in form %}
             <div class="mb-3">

@@ -31,7 +31,7 @@ def book_list(request):
 @login_required
 def book_create(request):
     if request.method == "POST":
-        form = BookForm(request.POST)
+        form = BookForm(request.POST, request.FILES)
         if form.is_valid():
             book = form.save(commit=False)
             book.owner = request.user
@@ -49,7 +49,7 @@ def book_update(request, pk):
     if not _can_edit(request.user, book):
         raise PermissionDenied("Můžete upravovat jen vlastní knihy.")
     if request.method == "POST":
-        form = BookForm(request.POST, instance=book)
+        form = BookForm(request.POST, request.FILES, instance=book)
         if form.is_valid():
             form.save()
             messages.success(request, "Kniha byla upravena.")

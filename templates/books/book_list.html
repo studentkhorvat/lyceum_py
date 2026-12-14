@@ -12,9 +12,10 @@
   {% for book in page %}
     <div class="col">
       <div class="card h-100 shadow-sm">
+        
         <div class="card-body">
           <h2 class="h6 card-title">{{ book.title }}</h2>
-          <p class="card-text mb-1">{{ book.author }}</p>
+          <p class="card-text mb-1">{{ book.author }}{% if book.isbn %}{{ book.publisher }} · ISBN: {{ book.isbn }}{% endif %}</p>
           <p class="card-text small text-body-secondary">
             {% if book.year %}{{ book.year }} · {% endif %}přidal {{ book.owner.full_name }}
           </p>

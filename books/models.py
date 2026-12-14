@@ -9,9 +9,12 @@ class Book(models.Model):
     delete only their own books, an admin may touch any book.
     """
 
+    publisher = models.CharField("publisher", max_length=200, blank=True)
     title = models.CharField("název", max_length=200)
     author = models.CharField("autor", max_length=200)
     year = models.PositiveIntegerField("rok vydání", null=True, blank=True)
+    isbn = models.CharField("ISBN", max_length=17, blank=True)
+    image = models.ImageField("obrázek", upload_to="books/", blank=True, null=True)
 
     owner = models.ForeignKey(
         settings.AUTH_USER_MODEL,
